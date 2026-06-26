@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from agent import run_agent,memory
+from rag import run_rag
 
 app=FastAPI()
 
@@ -19,3 +20,8 @@ def reset():
 @app.get("/")
 def home():
     return {"message":"Sale INtelligence agent API"}
+
+@app.get("/rag")
+def rag_endpoint(prompt: Prompt):
+    response=run_rag(prompt.text)
+    return{"response":response}
