@@ -11,7 +11,8 @@ from database import (
     get_sales_by_product
 )
 
-llm=Ollama(model="gemma4:e4b-it-qat")
+llm=Ollama(model="gemma4:e4b-it-qat",
+    base_url="http://host.docker.internal:11434")
 
 memory=ConversationBufferMemory(memory_key="chat_history",
                                 
